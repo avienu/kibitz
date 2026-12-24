@@ -34,16 +34,19 @@ jobs:
       # from unknown origins as viruses (classic Tauri false positive).
       # Ship the MSI and the bare exe too — both trip the alarm far less.
       - uses: actions/upload-artifact@v4
+        continue-on-error: true  # S1737 (7): a full artifact quota must not fail the job; the steps that test still do
         with:
           name: kibitz-windows-msi
           path: app/src-tauri/target/release/bundle/msi/*.msi
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
+        continue-on-error: true  # S1737 (7): a full artifact quota must not fail the job; the steps that test still do
         with:
           name: kibitz-windows-nsis
           path: app/src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
+        continue-on-error: true  # S1737 (7): a full artifact quota must not fail the job; the steps that test still do
         with:
           name: kibitz-windows-portable-exe
           path: app/src-tauri/target/release/kibitz-app.exe
@@ -72,6 +75,7 @@ jobs:
         working-directory: app
         run: npm run tauri build -- --bundles appimage,deb
       - uses: actions/upload-artifact@v4
+        continue-on-error: true  # S1737 (7): a full artifact quota must not fail the job; the steps that test still do
         with:
           name: kibitz-linux-unsigned
           path: |
@@ -97,6 +101,7 @@ jobs:
         working-directory: app
         run: npm run tauri build -- --bundles dmg
       - uses: actions/upload-artifact@v4
+        continue-on-error: true  # S1737 (7): a full artifact quota must not fail the job; the steps that test still do
         with:
           name: kibitz-macos-unsigned
           path: app/src-tauri/target/release/bundle/dmg/*.dmg
